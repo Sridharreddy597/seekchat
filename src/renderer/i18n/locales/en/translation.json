@@ -81,6 +81,7 @@
     "serverType": "Type",
     "stdioType": "Standard IO (stdio)",
     "sseType": "Server-Sent Events (SSE)",
+    "streamableType": "Streamable HTTP",
     "stdioUrlTooltip": "For stdio type, enter command line, e.g.: npx mcp-search",
     "sseUrlTooltip": "For SSE type, enter HTTP URL, e.g.: http://localhost:3000/mcp",
     "apiKeyTooltip": "Provide API key if the server requires authentication",

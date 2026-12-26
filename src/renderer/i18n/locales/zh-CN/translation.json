@@ -81,6 +81,7 @@
     "serverType": "类型",
     "stdioType": "标准输入输出 (stdio)",
     "sseType": "服务器发送事件 (SSE)",
+    "streamableType": "Streamable HTTP",
     "stdioUrlTooltip": "对于stdio类型，输入命令行，如：npx mcp-search",
     "sseUrlTooltip": "对于SSE类型，输入HTTP URL，如：http://localhost:3000/mcp",
     "apiKeyTooltip": "如果服务器需要验证，请提供API密钥",

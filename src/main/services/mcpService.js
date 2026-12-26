@@ -211,7 +211,15 @@ const createMCPClient = async (
 
         // 创建SSE传输 - 不再使用apiKey
         transport = new SSEClientTransport(new URL(serverData.url));
-      } else {
+      } else if(serverData.type === "streamable") {
+        const { StreamableHTTPClientTransport } = await import(
+            "@modelcontextprotocol/sdk/client/streamableHttp.js"
+            );
+        logger.info(`Creating Streamable transport: URL=${serverData.url}`);
+        transport = new StreamableHTTPClientTransport(new URL(serverData.url))
+       }
+
+      else {
         throw new Error(`不支持的MCP服务器类型: ${serverData.type}`);
       }
 
@@ -475,7 +483,7 @@ const testMCPConnection = async (serverData) => {
   try {
     // 基本URL验证
     if (
-      serverData.type === "sse" &&
+      ["sse", "streamable"].includes(serverData.type) &&
       (!serverData.url || !serverData.url.startsWith("http"))
     ) {
       return {

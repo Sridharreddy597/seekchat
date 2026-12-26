@@ -542,6 +542,7 @@ const MCPSettings = () => {
             <Select>
               <Option value="stdio">{t("settings.stdioType")}</Option>
               <Option value="sse">{t("settings.sseType")}</Option>
+              <Option value="streamable">{t("settings.streamableType")}</Option>
             </Select>
           </Form.Item>
 
