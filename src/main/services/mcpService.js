@@ -361,7 +361,11 @@ const executeTool = async (serverId, toolId, parameters, retryCount = 1) => {
       };
     } catch (error) {
       // 如果是连接错误并且还有重试次数，尝试重新创建连接
-      if (error.message.includes("Connection") && retryCount > 0) {
+      //"session not found" means the server restarted and our pool session is stale
+      const isReconnectable = error.message.includes("Connection")||
+          error.message.includes("Session not found");
+
+      if (isReconnectable && retryCount > 0) {
         logger.warn(`MCP连接错误，尝试重新连接: ${error.message}`);
 
         // 如果客户端连接存在，尝试断开
